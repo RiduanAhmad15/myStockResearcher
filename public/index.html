@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check News · myStockResearcher</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ticker" aria-label="Market ticker">
+    <div class="ticker-track" id="tickerTrack"><span class="tk muted">Loading markets…</span></div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Check News</h1>
+      <span class="sub">US &amp; SG counter research</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="dash" role="tab">Dashboard</button>
+      <button class="tab" data-tab="list" role="tab">Watchlist</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="tab-dash" class="panel active">
+      <div class="actionbar">
+        <button id="btnCheck" class="primary">🔍 Check News</button>
+        <label class="chk"><input type="checkbox" id="autoGuru" /> Also run Guru for every counter</label>
+        <span id="status" class="muted"></span>
+      </div>
+
+      <section class="global">
+        <h2>🌍 Top 3 global market-moving news</h2>
+        <ol id="globalNews" class="global-list"><li class="muted">Press “Check News” to load.</li></ol>
+      </section>
+
+      <div class="filters">
+        <button class="pill active" data-filter="ALL">All</button>
+        <button class="pill" data-filter="SG">🇸🇬 SG</button>
+        <button class="pill" data-filter="US">🇺🇸 US</button>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <!-- WATCHLIST -->
+    <section id="tab-list" class="panel">
+      <h2>Your counters</h2>
+      <form id="addForm" class="addform">
+        <select id="addMarket">
+          <option value="US">🇺🇸 US</option>
+          <option value="SG">🇸🇬 SG</option>
+        </select>
+        <input id="addSearch" list="presetList" placeholder="Pick from the list, or type a ticker (e.g. NVDA, D05.SI)" autocomplete="off" />
+        <input id="addName" placeholder="Company name (optional)" />
+        <button class="primary" type="submit">Add</button>
+        <datalist id="presetList"></datalist>
+      </form>
+      <p class="muted small">SGX tickers use Yahoo format with <code>.SI</code> (e.g. SIA = <code>C6L.SI</code>). Your list is saved in this browser.</p>
+      <div class="listcols">
+        <div><h3>🇸🇬 Singapore</h3><ul id="listSG" class="wl"></ul></div>
+        <div><h3>🇺🇸 United States</h3><ul id="listUS" class="wl"></ul></div>
+      </div>
+      <button id="btnReset" class="ghost">Reset to default list</button>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    Data: Yahoo Finance, Google News, StockTwits, Reddit · Guru: Claude with live web search.
+    For research and education only — not financial advice.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

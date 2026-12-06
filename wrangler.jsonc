@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mystockresearcher",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "routes": [{ "pattern": "stkres.listedin.org", "custom_domain": true }],
+  "observability": { "enabled": true }
+  // Secrets (set with `npx wrangler secret put NAME`):
+  //   ANTHROPIC_API_KEY  - required for the Guru + global news ranking
+  //   ACCESS_CODE        - optional; if set, the Guru endpoint requires this code
+}
