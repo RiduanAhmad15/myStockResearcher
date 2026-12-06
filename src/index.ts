@@ -1,7 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk";
+import INDEX_HTML from "../public/index.html";
+import STYLES_CSS from "../public/styles.css";
+import APP_JS from "../public/app.js.txt";
+
+const STATIC: Record<string, [string, string]> = {
+  "/": [INDEX_HTML, "text/html; charset=utf-8"],
+  "/index.html": [INDEX_HTML, "text/html; charset=utf-8"],
+  "/styles.css": [STYLES_CSS, "text/css; charset=utf-8"],
+  "/app.js": [APP_JS, "application/javascript; charset=utf-8"],
+};
 
 export interface Env {
-  ASSETS: Fetcher;
   ANTHROPIC_API_KEY?: string;
   ACCESS_CODE?: string;
 }
@@ -469,7 +478,11 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const p = url.pathname;
-    if (!p.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!p.startsWith("/api/")) {
+      const f = STATIC[p];
+      if (!f) return new Response("Not found", { status: 404 });
+      return new Response(f[0], { headers: { "content-type": f[1], "cache-control": "public, max-age=300" } });
+    }
     try {
       if (p === "/api/markets") {
         return json(await cached(ctx, "markets", 60, markets), 200, 30);

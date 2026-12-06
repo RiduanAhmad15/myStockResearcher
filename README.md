@@ -33,8 +33,8 @@ npm run deploy
 `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Architecture
-- `src/index.ts`: Worker API (`/api/markets`, `/api/stock`, `/api/global-news`, `/api/guru`, `/api/config`) with
-  edge caching. Static UI is served from `public/`.
+- `src/index.ts`: Worker API (static UI in `public/` is bundled into the Worker as text) (`/api/markets`, `/api/stock`, `/api/global-news`, `/api/guru`, `/api/config`) with
+  edge caching. 
 - Data sources are free public feeds; any one can fail without breaking the rest of the card.
 
 _For research and education only. Not financial advice._
